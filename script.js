@@ -21,26 +21,63 @@ window.onload = () => {
 };
 
 // --- Authentication (Login Logic) ---
-function handleLogin() {
-    const id = document.getElementById('admin-id').value;
-    const pass = document.getElementById('admin-pass').value;
+const VALID_ADMIN_ID = 'admin';
+const VALID_ADMIN_PASS = 'admin@123';
 
-    // Simple validation (can be anything for project display)
-    if (id && pass) {
+function showLoginError(message) {
+    const errorEl = document.getElementById('login-error');
+    if (errorEl) {
+        errorEl.textContent = message;
+        errorEl.classList.remove('hidden');
+    } else {
+        alert(message);
+    }
+}
+
+function clearLoginError() {
+    const errorEl = document.getElementById('login-error');
+    if (errorEl) {
+        errorEl.textContent = '';
+        errorEl.classList.add('hidden');
+    }
+}
+
+function handleLogin(event) {
+    if (event) event.preventDefault();
+
+    const idInput = document.getElementById('admin-id');
+    const passInput = document.getElementById('admin-pass');
+    const id = idInput.value.trim();
+    const pass = passInput.value;
+
+    if (!id || !pass) {
+        showLoginError("Please enter both Admin ID and Password.");
+        return;
+    }
+
+    if (id === VALID_ADMIN_ID && pass === VALID_ADMIN_PASS) {
+        clearLoginError();
+        passInput.value = '';
         document.getElementById('login-screen').classList.remove('active');
         document.getElementById('login-screen').classList.add('hidden');
-        
+
         document.getElementById('main-screen').classList.remove('hidden');
         document.getElementById('main-screen').classList.add('active');
     } else {
-        alert("Please enter ID and Password");
+        showLoginError("Invalid Admin ID or Password.");
+        passInput.value = '';
+        passInput.focus();
     }
 }
 
 function logout() {
+    document.getElementById('admin-id').value = '';
+    document.getElementById('admin-pass').value = '';
+    clearLoginError();
+
     document.getElementById('main-screen').classList.remove('active');
     document.getElementById('main-screen').classList.add('hidden');
-    
+
     document.getElementById('login-screen').classList.remove('hidden');
     document.getElementById('login-screen').classList.add('active');
 }

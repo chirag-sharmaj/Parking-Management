@@ -24,15 +24,18 @@
             <div class="logo">ProPark<span>.</span></div>
             <h2>Admin Login</h2>
             <p>Enter your details to manage parking</p>
-            <div class="input-group">
-                <label>Admin ID</label>
-                <input type="text" id="admin-id" placeholder="Enter ID (e.g. admin)">
-            </div>
-            <div class="input-group">
-                <label>Password</label>
-                <input type="password" id="admin-pass" placeholder="Enter Password">
-            </div>
-            <button onclick="handleLogin()" class="btn-primary">Secure Login</button>
+            <form id="login-form" onsubmit="handleLogin(event)">
+                <div class="input-group">
+                    <label>Admin ID</label>
+                    <input type="text" id="admin-id" placeholder="Enter ID (e.g. admin)" autocomplete="username">
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="admin-pass" placeholder="Enter Password" autocomplete="current-password">
+                </div>
+                <p id="login-error" class="login-error hidden"></p>
+                <button type="submit" class="btn-primary">Secure Login</button>
+            </form>
         </div>
     </div>
 
