@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ProPark - Parking Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Notification Toast (WhatsApp style alert) -->
+    <div id="notification-toast" class="toast hidden">
+        <div class="toast-icon">💬</div>
+        <div class="toast-content">
+            <strong>WhatsApp Alert Sent!</strong>
+            <p id="toast-message">Vehicle timeout message sent.</p>
+        </div>
+        <button onclick="closeToast()">×</button>
+    </div>
+
+    <!-- Login Screen -->
+    <div id="login-screen" class="screen active">
+        <div class="login-card">
+            <div class="logo">ProPark<span>.</span></div>
+            <h2>Admin Login</h2>
+            <p>Enter your details to manage parking</p>
+            <div class="input-group">
+                <label>Admin ID</label>
+                <input type="text" id="admin-id" placeholder="Enter ID (e.g. admin)">
+            </div>
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="admin-pass" placeholder="Enter Password">
+            </div>
+            <button onclick="handleLogin()" class="btn-primary">Secure Login</button>
+        </div>
+    </div>
+
+    <!-- Main Dashboard Screen -->
+    <div id="main-screen" class="screen hidden">
+        <nav class="navbar">
+            <div class="logo">ProPark<span>.</span></div>
+            <div class="nav-links">
+                <button onclick="switchTab('dashboard')" id="tab-dashboard" class="nav-btn active">Dashboard</button>
+                <button onclick="switchTab('history')" id="tab-history" class="nav-btn">History</button>
+                <button onclick="logout()" class="nav-btn text-red">Logout</button>
+            </div>
+        </nav>
+
+        <main class="container">
+            <!-- Dashboard Tab -->
+            <div id="dashboard-tab" class="tab-content active">
+                
+                <!-- Stats Overview -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Spots</h3>
+                        <p id="stat-total" class="stat-value">12</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Available</h3>
+                        <p id="stat-available" class="stat-value text-green">12</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Occupied</h3>
+                        <p id="stat-occupied" class="stat-value text-blue">0</p>
+                    </div>
+                </div>
+
+                <!-- Entry Form -->
+                <div class="entry-form-card">
+                    <h3>New Vehicle Entry</h3>
+                    <div class="form-row">
+                        <input type="text" id="vehicle-no" placeholder="Vehicle No (e.g. RJ14 XX 1234)">
+                        <input type="number" id="owner-phone" placeholder="WhatsApp No (for alerts)">
+                        <select id="duration">
+                            <option value="1">1 Minute (Testing)</option>
+                            <option value="30">30 Minutes</option>
+                            <option value="60">1 Hour</option>
+                            <option value="120">2 Hours</option>
+                        </select>
+                        <select id="membership">
+                            <option value="Standard">Standard</option>
+                            <option value="Premium">Premium Member</option>
+                        </select>
+                        <button onclick="parkVehicle()" class="btn-primary">Park Vehicle</button>
+                    </div>
+                </div>
+
+                <!-- Parking Grid -->
+                <div class="parking-header">
+                    <h3>Live Parking Status</h3>
+                </div>
+                <div id="parking-grid" class="grid-container">
+                    <!-- Slots will be injected here by JS -->
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history-tab" class="tab-content hidden">
+                <div class="history-card">
+                    <h3>Vehicle History & Data</h3>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Vehicle No</th>
+                                <th>Phone</th>
+                                <th>Membership</th>
+                                <th>Parked At</th>
+                                <th>Exit Time</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-table-body">
+                            <!-- History rows here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
